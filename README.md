@@ -31,3 +31,4 @@ No build step — static HTML/CSS/JS. Deploy by serving the folder as-is
 4. Deploy — Vercel assigns a temporary domain like `mathen-website-v2.vercel.app`.
 
 `cleanUrls` is enabled, so pages resolve at `/platform`, `/biodiversity`, etc.
+# mathen-websitev2
