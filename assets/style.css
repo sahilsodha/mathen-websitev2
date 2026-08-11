@@ -6,27 +6,27 @@
   --background:38 45% 97%;
   --foreground:25 20% 22%;
   --card:36 35% 95%;
-  --primary:168 35% 42%;
+  --primary:171 46% 33%;        /* Platform --teal       #2d7a6e */
   --primary-foreground:38 45% 97%;
   --secondary:45 25% 92%;
   --secondary-foreground:168 30% 32%;
   --muted:38 28% 92%;
   --muted-foreground:25 15% 48%;
-  --accent:150 28% 45%;
+  --accent:170 36% 45%;         /* Platform --teal-mid  #4a9d8f */
   --section-sage:145 25% 94%;
-  --section-teal:168 22% 93%;
+  --section-teal:169 35% 91%;   /* Platform --teal-light #e0f0ed */
   --destructive:8 60% 52%;
   --border:32 22% 86%;
   --input:32 22% 86%;
-  --ring:168 35% 42%;
+  --ring:171 46% 33%;
   --radius:1rem;
   /* same-hue technical derivatives — cool, not earthy */
-  --primary-deep:168 35% 26%;
+  --primary-deep:170 49% 24%;   /* Platform --teal-dark  #1f5a50 */
   --deep:168 30% 9%;            /* teal-black for dark chapters */
   --mint:150 40% 72%;
   --white:0 0% 100%;
-  --tint-border:168 20% 88%;
-  --shadow-hue:168 30% 20%;
+  --tint-border:165 37% 89%;    /* Platform --border     #daeee9 */
+  --shadow-hue:171 46% 33%;     /* Platform card-shadow tint      */
   --serif:"Playfair Display",Georgia,serif;
   --sans:Inter,system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
