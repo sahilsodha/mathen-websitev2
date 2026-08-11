@@ -1,5 +1,5 @@
 /* ============================================================
-   MATHEN V6 — shared behaviors (page-guarded)
+   MATHEN V6 shared behaviors (page-guarded)
 ============================================================ */
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile=matchMedia('(max-width:1020px)').matches;
@@ -10,10 +10,8 @@ const $$=s=>[...document.querySelectorAll(s)];
 /* ---------- nav (injected) ---------- */
 const NAV_LINKS=[
   ['platform.html','Platform'],
-  ['how-it-works.html','How It Works'],
   ['carbon-removal.html','Carbon Removal'],
   ['biodiversity.html','Biodiversity'],
-  ['technology.html','Technology'],
   ['customers.html','Customers'],
 ];
 (function buildNav(){
@@ -45,9 +43,9 @@ const NAV_LINKS=[
     <div><a href="index.html" class="brand"><span class="brand-dot"></span>Mathen</a>
       <p>Carbon removal made simple. Net-positive solutions for a sustainable future.</p></div>
     <div class="foot-col"><small>Product</small>
-      <a href="platform.html">Platform</a><a href="how-it-works.html">How It Works</a><a href="technology.html">Technology</a></div>
+      <a href="platform.html">Platform</a><a href="carbon-removal.html">Carbon Removal</a></div>
     <div class="foot-col"><small>Impact</small>
-      <a href="carbon-removal.html">Carbon Removal</a><a href="biodiversity.html">Biodiversity</a><a href="customers.html">Customers</a></div>
+      <a href="biodiversity.html">Biodiversity</a><a href="customers.html">Customers</a></div>
     <div class="foot-col"><small>Company</small>
       <a href="about.html">About</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div>
   </div>
@@ -110,43 +108,14 @@ if(homeHero){
         if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
         if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
         ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
-        ctx.fillStyle=p.hue?`hsl(168 35% 42% / ${p.o})`:`hsl(150 28% 45% / ${p.o})`;ctx.fill();
+        ctx.fillStyle=p.hue?`hsl(171 46% 33% / ${p.o})`:`hsl(170 36% 45% / ${p.o})`;ctx.fill();
       }
       if(!reduced)requestAnimationFrame(draw);
     };
     init();draw();addEventListener('resize',init);
   }
-  /* hero dashboard bars + counter */
-  const mbars=$('#mbars');
-  if(mbars){
-    const months=['J','F','M','A','M','J','J','A','S','O','N','D'];
-    const vals=[42,55,48,62,58,70,66,74,68,80,76,88];
-    months.forEach((m,i)=>{
-      const d=document.createElement('div');d.className='mbar';
-      d.innerHTML=`<b data-h="${vals[i]}%"></b><span>${m}</span>`;mbars.appendChild(d);
-    });
-    setTimeout(()=>{
-      $$('.mbar b').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h,i*80));
-      const dr=$('#dashRemoved');
-      if(dr){
-        if(reduced){dr.textContent='27.7 t';return}
-        const t0=performance.now(),dur=1800,target=27.7;
-        const tick=t=>{
-          const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
-          dr.textContent=(target*e).toFixed(1)+' t';
-          if(p<1)requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }
-    },1600);
-  }
 }
-const stage=$('#heroStage');
-function stageTilt(y){
-  if(!stage||reduced)return;
-  const p=Math.min(y/500,1);
-  stage.style.transform=`rotateX(${8-8*p}deg)`;
-}
+function stageTilt(){}
 
 /* ---------- counters ---------- */
 const cio=new IntersectionObserver(es=>{
@@ -169,9 +138,9 @@ $$('[data-count]').forEach(el=>cio.observe(el));
 const pinSec=$('#problem');
 let codaShown=false;
 const beatData=[
-  {v:38,label:'emitted / year',r:190,fill:'hsl(38 45% 97% / .07)',stroke:'hsl(38 45% 80%)'},
-  {v:10,label:'must be removed / year',r:98,fill:'hsl(168 35% 42% / .3)',stroke:'hsl(150 40% 72%)'},
-  {v:2,label:'removed today / year',r:44,fill:'hsl(8 60% 52% / .3)',stroke:'hsl(8 70% 68%)'}
+  {v:38,label:'emitted / year',r:190,fill:'hsl(40 28% 97% / .07)',stroke:'hsl(40 30% 82%)'},
+  {v:10,label:'must be removed / year',r:98,fill:'hsl(171 46% 33% / .34)',stroke:'hsl(150 40% 72%)'},
+  {v:2,label:'removed today / year',r:44,fill:'hsl(31 92% 48% / .34)',stroke:'hsl(31 92% 62%)'}
 ];
 function pinUpdate(){
   if(!pinSec)return;
@@ -228,10 +197,12 @@ const scSteps=$$('.sc-step');
 if(scSteps.length){
   const screens=$$('.screen'),conNav=$('#conNav');
   const navLabels=['Measure','Match','Retire','Reports'];
+  const conStage=$('#conStage');
   const setScreen=i=>{
     scSteps.forEach(s=>s.classList.toggle('on',+s.dataset.s===i));
     screens.forEach(s=>s.classList.toggle('on',+s.dataset.scr===i));
     if(conNav)conNav.innerHTML=navLabels.map((l,li)=>`<span class="${li===i?'on':''}">${li===i?'◉':'◌'} ${l}</span>`).join('');
+    if(conStage)conStage.textContent=navLabels[i];
     if(i===1)$$('.al-bar i').forEach(b=>b.style.width=b.dataset.w);
   };
   const stepIo=new IntersectionObserver(es=>{
@@ -241,96 +212,66 @@ if(scSteps.length){
   setScreen(0);
 }
 
-/* ---------- kwh simulator ---------- */
+/* ---------- kwh simulator ----------
+   One number drives the whole workflow. Measure computes the monthly
+   footprint; Match, Retire and Report are all derived from it so the four
+   stages read as one continuous journey rather than four separate demos. */
 const kwh=$('#kwh');
 if(kwh){
   const GEF=0.05792;
+  /* portfolio split, must sum to 1 */
+  const MIX={forest:.55,blue:.25,biochar:.13,dacc:.07};
+  const set=(id,txt)=>{const el=$(id);if(el)el.textContent=txt};
   const upd=()=>{
     const v=+kwh.value,base=v*GEF/1000,total=base*1.1;
-    $('#kwhOut').textContent=fmt(v)+' kWh';
-    $('#baseOut').textContent=base.toFixed(1)+' tCO₂e';
-    $('#totalOut').textContent=total.toFixed(1)+' tCO₂e';
+    /* MEASURE */
+    set('#kwhOut',fmt(v)+' kWh');
+    set('#baseOut',base.toFixed(1)+' tCO₂e');
+    set('#totalOut',total.toFixed(1)+' tCO₂e');
     kwh.style.setProperty('--fill',((v-50000)/(2000000-50000)*100)+'%');
+    /* MATCH: same total, split by the portfolio mix */
+    const forest=total*MIX.forest,blue=total*MIX.blue,biochar=total*MIX.biochar;
+    /* the last line absorbs rounding so the ledger always sums to the total */
+    const dacc=total-(+forest.toFixed(1))-(+blue.toFixed(1))-(+biochar.toFixed(1));
+    set('#matchTotal',total.toFixed(1)+' tCO₂e');
+    set('#allocForestT',forest.toFixed(1));
+    set('#allocBlueT',blue.toFixed(1));
+    set('#allocTechT',(biochar+dacc).toFixed(1));
+    /* RETIRE: the same tonnes, line by line */
+    set('#ledForest',forest.toFixed(1));
+    set('#ledBlue',blue.toFixed(1));
+    set('#ledBiochar',biochar.toFixed(1));
+    set('#ledDacc',dacc.toFixed(1));
+    set('#retireTotal',total.toFixed(1)+' t');
+    /* REPORT: closes the loop back to the measured footprint */
+    set('#repBase',base.toFixed(1)+' tCO₂e');
+    set('#repTotal',total.toFixed(1)+' tCO₂e');
   };
   kwh.addEventListener('input',upd);upd();
 }
 
-/* ---------- split drag ---------- */
-const splitFrame=$('#splitFrame');
-if(splitFrame){
-  const handle=$('#splitHandle');
-  const setCut=pct=>{
-    pct=Math.min(Math.max(pct,12),88);
-    splitFrame.style.setProperty('--cut',pct+'%');
-    handle.style.left=pct+'%';
-    handle.setAttribute('aria-valuenow',Math.round(pct));
-  };
-  let dragging=false;
-  handle.addEventListener('pointerdown',e=>{dragging=true;e.preventDefault()});
-  addEventListener('pointermove',e=>{
-    if(!dragging)return;
-    const r=splitFrame.getBoundingClientRect();
-    setCut((e.clientX-r.left)/r.width*100);
-  });
-  addEventListener('pointerup',()=>dragging=false);
-  handle.addEventListener('keydown',e=>{
-    const cur=parseFloat(getComputedStyle(splitFrame).getPropertyValue('--cut'))||55;
-    if(e.key==='ArrowLeft'){setCut(cur-4);e.preventDefault()}
-    if(e.key==='ArrowRight'){setCut(cur+4);e.preventDefault()}
-  });
-  new IntersectionObserver((es,ob)=>{
-    es.forEach(e=>{
-      if(!e.isIntersecting||reduced)return;
-      ob.disconnect();let t=0;
-      const iv=setInterval(()=>{
-        t++;setCut(55+Math.sin(t/6)*9*Math.max(0,1-t/40));
-        if(t>40)clearInterval(iv);
-      },33);
-    });
-  },{threshold:.5}).observe(splitFrame);
-  setCut(55);
-}
+/* the annual-vs-continuous split slider and the step thread were retired
+   together with the How It Works page */
+function threadUpdate(){}
 
-/* ---------- thread ---------- */
-const threadWrap=$('#threadWrap');
-function threadUpdate(){
-  if(!threadWrap||isMobile)return;
-  const fill=$('#threadFill');
-  const r=threadWrap.getBoundingClientRect();
-  const p=Math.min(Math.max((innerHeight*.6-r.top)/r.height,0),1);
-  fill.style.height=(p*100)+'%';
-  $$('.tstep').forEach(s=>{
-    const sr=s.getBoundingClientRect();
-    s.classList.toggle('lit',sr.top+sr.height*.5<innerHeight*.62);
-  });
-}
+/* ---------- chart ----------
+   Static by design. The roadmap is an explanatory visual, not an animation,
+   so there is no scroll-reveal and no moving scanline. */
+function chartScroll(){}
 
-/* ---------- chart ---------- */
-const chart=$('#npChart');
-let chartMax=0;
-function chartScroll(){
-  if(!chart)return;
-  const clip=$('#chartClip');
-  const r=chart.getBoundingClientRect();
-  if(reduced){clip.setAttribute('width',830);return}
-  let p=Math.min(Math.max((innerHeight*.92-r.top)/(r.height*1.05),0),1);
-  chartMax=Math.max(chartMax,p);
-  clip.setAttribute('width',830*(1-Math.pow(1-chartMax,2)));
-}
-const frame=$('#chartFrame');
-if(frame){
-  const scan=$('#scanline'),scanTip=$('#scanTip');
-  frame.addEventListener('mousemove',e=>{
-    const fr=frame.getBoundingClientRect();
-    const svgX=(e.clientX-fr.left)/fr.width*900;
-    if(svgX<70||svgX>880){scan.style.opacity=0;return}
-    scan.style.opacity=1;scan.style.left=((svgX/900)*100)+'%';
-    const year=Math.round(2010+(svgX-70)/810*90);
-    const phase=year<2040?'Reduction era':year<2055?'Net zero crossing':'Net-negative — removal era';
-    scanTip.textContent=year+' · '+phase;
-  });
-  frame.addEventListener('mouseleave',()=>scan.style.opacity=0);
-}
+/* ---------- portfolio photography ----------
+   Panels ship with drawn artwork. Set data-photo on a .panel to an approved
+   Mathen, customer or licensed image and it replaces the artwork. No third
+   party imagery is bundled with the site. */
+$$('.panel[data-photo]').forEach(p=>{
+  const src=(p.dataset.photo||'').trim();
+  if(!src)return;
+  const img=p.querySelector('.panel-photo'),art=p.querySelector('.art');
+  if(!img)return;
+  img.src=src;img.hidden=false;
+  img.alt=p.querySelector('h3')?.textContent.trim()||'';
+  if(art)art.remove();
+});
 
 /* ---------- horizontal rail ---------- */
 const rail=$('#hrail');
@@ -352,7 +293,6 @@ if(parcelGrid){
   for(let i=0;i<TOT;i++){
     const c=document.createElement('i');c.className='pcell';parcelGrid.appendChild(c);cells.push(c);
   }
-  const markIdx=42;
   new IntersectionObserver((es,ob)=>{
     es.forEach(e=>{
       if(!e.isIntersecting)return;ob.disconnect();
@@ -360,24 +300,12 @@ if(parcelGrid){
       let done=0;
       order.forEach((ci,oi)=>{
         setTimeout(()=>{
-          if(ci===markIdx)cells[ci].classList.add('mark');
-          else{cells[ci].classList.add('bloom');if(Math.random()>.6)cells[ci].classList.add('deepc')}
+          cells[ci].classList.add('bloom');if(Math.random()>.6)cells[ci].classList.add('deepc');
           done++;if(pct)pct.textContent=Math.round(done/TOT*100)+'% recovering';
         },reduced?0:oi*36);
       });
     });
   },{threshold:.35}).observe(parcelGrid);
-}
-
-/* ---------- certificate tilt ---------- */
-const cert=$('#certTilt');
-if(cert&&!reduced){
-  cert.addEventListener('mousemove',e=>{
-    const r=cert.getBoundingClientRect();
-    const rx=((e.clientY-r.top)/r.height-.5)*-10,ry=((e.clientX-r.left)/r.width-.5)*12;
-    cert.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
-  });
-  cert.addEventListener('mouseleave',()=>cert.style.transform='');
 }
 
 /* ---------- vision ---------- */
@@ -431,7 +359,7 @@ window.handleSubmit=function(e){
 onScroll();
 
 /* ============================================================
-   FLORA — the living Mathen logo (hand-built vector artwork)
+   FLORA: the living Mathen logo (hand-built vector artwork)
 ============================================================ */
 const FLORA=`
 <svg class="flora" viewBox="0 0 1040 420" role="img" aria-label="Mathen floral logo" xmlns="http://www.w3.org/2000/svg">
@@ -457,7 +385,7 @@ const FLORA=`
 
   <g class="wordm">
     <text x="520" y="330" text-anchor="middle" textLength="900" lengthAdjust="spacingAndGlyphs"
-      font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="200" fill="#1F3444">MATHEN</text>
+      font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="200" fill="#1F3444">MATHEN</text>
   </g>
 
   <!-- 01 - bird of paradise rising from the T -->
@@ -533,7 +461,7 @@ const FAVICON="data:image/svg+xml,"+encodeURIComponent(`<svg viewBox="0 0 64 64"
     }
   });
 
-  /* footer artwork — etched monochrome (replaces serif ghost mark) */
+  /* footer artwork: etched monochrome (replaces serif ghost mark) */
   const fm=document.querySelector('.foot-mark');
   if(fm){
     fm.outerHTML=`<div class="foot-flora flora-mono flora-wrap" aria-hidden="true">${FLORA}</div>`;
@@ -547,7 +475,7 @@ const FAVICON="data:image/svg+xml,"+encodeURIComponent(`<svg viewBox="0 0 64 64"
     nl.appendChild(mf);
   }
 
-  /* veil — one-time brand reveal on the homepage */
+  /* veil: one-time brand reveal on the homepage */
   const hero=document.querySelector('.home-hero');
   if(hero&&!reduced&&!sessionStorage.getItem('mth-veil')){
     window.__veilActive=true;

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Platform — Mathen</title>
-<meta name="description" content="The Mathen console: measure, match, retire, report — from utility bill to registry-retired credit.">
+<title>Platform | Mathen</title>
+<meta name="description" content="The Mathen console: measure, match, retire and report, from utility bill to registry-retired credit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -16,9 +16,9 @@
   <div class="atmo atmo-a" aria-hidden="true"></div>
   <div class="atmo atmo-b" aria-hidden="true"></div>
   <div class="container">
-    <span class="crumb rv">Mathen — Platform</span>
+    <span class="crumb rv">Mathen · Platform</span>
     <h1 class="rv">One console, from bill<br>to <em>retired credit</em></h1>
-    <p class="lede rv">Patrons and Stewards are onboarded onto the Mathen platform, where our Green Engine creates tailored carbon removal product mixes and allocates them to specific projects. We manage verification, tracking, and credit retirement end-to-end.</p>
+    <p class="lede rv">Customers and Stewards are onboarded onto the Mathen platform, where our Green Engine creates tailored carbon removal product mixes and allocates them to specific projects. We manage verification, tracking and credit retirement end to end.</p>
   </div>
 </section>
 
@@ -28,33 +28,33 @@
     <div class="sc-layout">
       <div class="sc-steps" id="scSteps">
         <div class="sc-step on" data-s="0">
-          <span class="n">Step 01 — Measure</span>
+          <span class="n">Step 01 · Measure</span>
           <h3>Measure your emissions</h3>
-          <p>We read your electricity bills, fuel records and production data — the same numbers you already have — and translate them into a verified carbon footprint, month by month. Try the slider.</p>
+          <p>We read your electricity bills, fuel records and production data, the same numbers you already have, and translate them into a verified carbon footprint month by month. Move the slider to set your usage; every step that follows uses the figure you land on.</p>
           <span class="chip">Scope 1 &amp; Scope 2</span>
         </div>
         <div class="sc-step" data-s="1">
-          <span class="n">Step 02 — Match</span>
+          <span class="n">Step 02 · Match</span>
           <h3>Remove carbon in real time</h3>
-          <p>Instead of a one-off annual offset, Mathen removes carbon continuously — matched to what you actually emitted that month, from independently verified removal projects.</p>
+          <p>Instead of a one-off annual purchase, Mathen removes carbon continuously, matched to what you actually emitted that month, from independently verified removal projects.</p>
           <span class="chip">Monthly matching</span>
         </div>
         <div class="sc-step" data-s="2">
-          <span class="n">Step 03 — Retire</span>
+          <span class="n">Step 03 · Retire</span>
           <h3>Retired on registry, in your name</h3>
-          <p>Verified removal credits are purchased and permanently retired on registry — never resold, never double-counted. Every serial number is yours to audit.</p>
+          <p>Verified removal credits are purchased and permanently retired on registry, never resold and never double-counted. Every serial number is yours to audit.</p>
           <span class="chip">Permanently claimed</span>
         </div>
         <div class="sc-step" data-s="3">
-          <span class="n">Step 04 — Report</span>
-          <h3>Reporting, biodiversity included</h3>
-          <p>Every programme includes biodiversity credits tied to measurable outcomes — verified via satellite. All of it lands in your quarterly, ESG-ready report.</p>
-          <span class="chip">Nature-positive</span>
+          <span class="n">Step 04 · Report</span>
+          <h3>Reporting you can hand to an auditor</h3>
+          <p>The same month's figures roll straight into quarterly reporting: what you emitted, what was removed, and the registry serials that prove it.</p>
+          <span class="chip">Audit-ready</span>
         </div>
       </div>
       <div class="sc-stickwrap rv">
         <div class="console">
-          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>app.mathen.earth — console</span></div>
+          <div class="con-label" aria-hidden="true"><span class="con-dot"></span>Mathen console<b id="conStage">Measure</b></div>
           <div class="con-body">
             <aside class="con-side" aria-hidden="true">
               <div class="brand"><span class="brand-dot"></span>Mathen</div>
@@ -70,67 +70,75 @@
                   <div class="mcell"><small>÷ 1,000 → footprint</small><b id="baseOut">25.2 tCO₂e</b></div>
                   <div class="mcell hl" style="grid-column:1/-1"><small>+10% buffer → monthly removal</small><b id="totalOut">27.7 tCO₂e</b></div>
                 </div>
-                <p class="mnote">tCO₂e = <b>Monthly kWh × GEF ÷ 1,000</b> — the buffer pushes past parity into climate-positive territory.</p>
+                <p class="mnote">tCO₂e = <b>Monthly kWh × GEF ÷ 1,000</b>. The buffer pushes past parity into climate-positive territory.</p>
               </div>
               <div class="screen" data-scr="1">
                 <div class="scr-title"><b>Match</b><span>portfolio allocation</span></div>
                 <div class="alloc">
-                  <div class="al-row"><small><span>Forests (ARR) · Type IV</span><span>55%</span></small><div class="al-bar"><i data-w="55%"></i></div></div>
-                  <div class="al-row"><small><span>Blue Carbon · Type IV</span><span>25%</span></small><div class="al-bar"><i data-w="25%"></i></div></div>
-                  <div class="al-row"><small><span>Biochar + DACC · Type V</span><span>20%</span></small><div class="al-bar"><i data-w="20%"></i></div></div>
+                  <div class="al-row"><small><span>Forests (ARR) · Category IV</span><span><b id="allocForestT">15.2</b> t · 55%</span></small><div class="al-bar"><i data-w="55%"></i></div></div>
+                  <div class="al-row"><small><span>Blue Carbon · Category IV</span><span><b id="allocBlueT">6.9</b> t · 25%</span></small><div class="al-bar"><i data-w="25%"></i></div></div>
+                  <div class="al-row"><small><span>Biochar + DACC · Category V</span><span><b id="allocTechT">5.6</b> t · 20%</span></small><div class="al-bar"><i data-w="20%"></i></div></div>
                 </div>
-                <div class="match-note"><span class="match-pulse" aria-hidden="true"></span>Matched to this month's 27.7 tCO₂e — recalibrated automatically next month.</div>
-                <p class="mnote">Nature-based scale, tech-based permanence — blended by the Green Engine.</p>
+                <div class="match-note"><span class="match-pulse" aria-hidden="true"></span>Matched to this month's <b id="matchTotal">27.7 tCO₂e</b>, recalibrated automatically next month.</div>
+                <p class="mnote">Nature-based scale, technology-based permanence, blended by the Green Engine.</p>
               </div>
               <div class="screen" data-scr="2">
                 <div class="scr-title"><b>Retire</b><span>registry ledger · live</span></div>
                 <div class="ledger">
                   <div class="lg-row">
                     <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 5 9c-2 2-2 6 0 8s6 2 7 0c1 2 5 2 7 0s2-6 0-8Z"/></svg></span>
-                    <div><b>VCS-2214-88410-27</b><small>Forests (ARR) · 12.0 t</small></div>
+                    <div><b>VCS-2214-88410-27</b><small>Forests (ARR) · <span id="ledForest">15.2</span> t</small></div>
                     <span class="stamp">Retired</span>
                   </div>
                   <div class="lg-row">
                     <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M12 2v20"/></svg></span>
-                    <div><b>VCS-1108-33067-04</b><small>Blue Carbon · 8.2 t</small></div>
+                    <div><b>VCS-1108-33067-04</b><small>Blue Carbon · <span id="ledBlue">6.9</span> t</small></div>
                     <span class="stamp">Retired</span>
                   </div>
                   <div class="lg-row">
                     <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M12 8V4"/></svg></span>
-                    <div><b>PUR-0441-19773-11</b><small>Biochar · 5.0 t</small></div>
+                    <div><b>PUR-0441-19773-11</b><small>Biochar · <span id="ledBiochar">3.6</span> t</small></div>
                     <span class="stamp">Retired</span>
                   </div>
                   <div class="lg-row">
                     <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
-                    <div><b>DAC-0092-55210-08</b><small>DACC · 2.5 t</small></div>
+                    <div><b>DAC-0092-55210-08</b><small>DACC · <span id="ledDacc">2.0</span> t</small></div>
                     <span class="stamp">Retired</span>
                   </div>
                 </div>
-                <div class="retire-total"><span>December total — permanently claimed</span><b>27.7 t</b></div>
+                <div class="retire-total"><span>December total, permanently claimed</span><b id="retireTotal">27.7 t</b></div>
               </div>
               <div class="screen" data-scr="3">
-                <div class="scr-title"><b>Reports</b><span>Q4 · biodiversity &amp; carbon</span></div>
-                <div class="rep-grid">
-                  <div class="dial-card">
-                    <svg viewBox="0 0 100 100">
-                      <circle class="dial-track" cx="50" cy="50" r="42"/>
-                      <circle class="dial-fill" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/>
-                      <text class="dial-num" x="50" y="57" text-anchor="middle">82</text>
-                    </svg>
-                    <small>BCAP · Biodiversity Capacity</small>
-                  </div>
-                  <div class="mini-cert">
-                    <b>Biodiversity Certificate</b>
-                    <small>MTH-BC-2026-04187<br>1 ha · Rift Valley, Kenya<br>10 years of protection</small>
-                    <span class="seal"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 12 2 2 4-4"/></svg></span>
-                  </div>
-                  <div class="rep-row"><span class="match-pulse" aria-hidden="true"></span>Quarterly report ready — satellite monitoring, camera-trap footage, ESG-ready proof.</div>
+                <div class="scr-title"><b>Reports</b><span>December · carbon</span></div>
+                <div class="rep-lines">
+                  <div class="rep-line"><small>Footprint measured</small><b id="repBase">25.2 tCO₂e</b></div>
+                  <div class="rep-line"><small>Removed and retired</small><b id="repTotal">27.7 tCO₂e</b></div>
+                  <div class="rep-line"><small>Registry serials issued</small><b>4</b></div>
+                  <div class="rep-line hl"><small>Removal against footprint</small><b>110%</b></div>
                 </div>
+                <div class="rep-row"><span class="match-pulse" aria-hidden="true"></span>Quarterly report ready, with every serial number traceable back to a project.</div>
+                <p class="mnote">Habitat outcomes are reported alongside carbon where project data supports it.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDIT JOURNEY (migrated from the retired How It Works page) -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="sect-head rv">
+      <span class="kicker"><span class="dot"></span>The Credit Journey</span>
+      <h2>From utility bill to <em>retired credit</em></h2>
+    </div>
+    <div class="journey-track rv">
+      <div class="j-step"><span class="j-dot">1</span><h3>Read your billing data</h3><p>Electricity, fuel and production records, straight from the documents you already receive.</p></div>
+      <div class="j-step"><span class="j-dot">2</span><h3>Calculate your footprint</h3><p>The period's official grid emission factor converts usage into tonnes of CO₂e, plus a 10% buffer.</p></div>
+      <div class="j-step"><span class="j-dot">3</span><h3>Match &amp; retire credits</h3><p>Verified removal credits are purchased and permanently retired on registry, never resold and never double-counted.</p></div>
+      <div class="j-step"><span class="j-dot">4</span><h3>Report &amp; verify</h3><p>You receive traceable registry serials and quarterly reporting, audit-ready proof you can show.</p></div>
     </div>
   </div>
 </section>
@@ -142,30 +150,30 @@
     <div class="sect-head rv">
       <span class="kicker"><span class="dot"></span>The Infrastructure</span>
       <h2>The engine <em>behind the console</em></h2>
-      <p class="lede">Every unit of impact is traceable, auditable, and permanently claimed. Removal credits flow to Patrons; funding flows to Stewards.</p>
+      <p class="lede">Every unit of impact is traceable, auditable and permanently claimed. Removal credits flow to customers; funding flows to Stewards.</p>
     </div>
-    <div class="flowmap rv" role="img" aria-label="Diagram: Carbon Sinks managed by Stewards connect through the Green Engine to Patrons, with certificates issued and retired above.">
+    <div class="flowmap rv" role="img" aria-label="Diagram: Carbon Sinks managed by Stewards connect through the Green Engine to customers, with credits issued and retired above.">
       <svg viewBox="0 0 1100 330">
         <path id="pw1" class="fm-wire" d="M300,210 C400,210 440,210 484,210"/>
         <path id="pw2" class="fm-wire" d="M616,210 C680,210 720,210 800,210"/>
         <path id="pw3" class="fm-wire" d="M550,144 C550,110 550,92 550,66"/>
         <rect class="fm-cert" x="400" y="22" width="300" height="44" rx="22"/>
-        <text class="fm-cert-t" x="550" y="49" text-anchor="middle" font-size="13">⌾ Certificates — issued &amp; permanently retired</text>
+        <text class="fm-cert-t" x="550" y="49" text-anchor="middle" font-size="13">⌾ Credits issued &amp; permanently retired</text>
         <rect class="fm-node-box" x="60" y="140" width="240" height="140" rx="20"/>
         <text class="fm-t" x="180" y="192" text-anchor="middle" font-size="21">Carbon Sink</text>
         <text class="fm-r" x="180" y="214" text-anchor="middle" font-size="12">MANAGED BY A STEWARD</text>
         <text class="fm-s" x="180" y="240" text-anchor="middle" font-size="11.5">Reforestation · Afforestation ·</text>
         <text class="fm-s" x="180" y="256" text-anchor="middle" font-size="11.5">Biochar Plants · DACCS</text>
         <circle class="fm-engine" cx="550" cy="210" r="66"/>
-        <circle cx="550" cy="210" r="66" fill="none" stroke="hsl(168 35% 42%)" stroke-opacity=".55">
+        <circle cx="550" cy="210" r="66" fill="none" stroke="hsl(var(--primary))" stroke-opacity=".55">
           <animate attributeName="r" values="66;86" dur="2.6s" repeatCount="indefinite"/>
           <animate attributeName="stroke-opacity" values=".55;0" dur="2.6s" repeatCount="indefinite"/>
         </circle>
-        <text class="fm-el" x="550" y="200" text-anchor="middle" font-size="19" font-family="Playfair Display,serif">Green Engine</text>
-        <text x="550" y="224" text-anchor="middle" font-size="10.5" fill="hsl(38 45% 97%)" opacity=".85">tailored product mixes,</text>
-        <text x="550" y="238" text-anchor="middle" font-size="10.5" fill="hsl(38 45% 97%)" opacity=".85">allocated to projects</text>
+        <text class="fm-el" x="550" y="200" text-anchor="middle" font-size="19" font-family="Fraunces,Georgia,serif">Green Engine</text>
+        <text x="550" y="224" text-anchor="middle" font-size="10.5" fill="hsl(var(--background))" opacity=".85">tailored product mixes,</text>
+        <text x="550" y="238" text-anchor="middle" font-size="10.5" fill="hsl(var(--background))" opacity=".85">allocated to projects</text>
         <rect class="fm-node-box" x="800" y="140" width="240" height="140" rx="20"/>
-        <text class="fm-t" x="920" y="192" text-anchor="middle" font-size="21">Patron</text>
+        <text class="fm-t" x="920" y="192" text-anchor="middle" font-size="21">Customer</text>
         <text class="fm-r" x="920" y="214" text-anchor="middle" font-size="12">CLIENTS</text>
         <text class="fm-s" x="920" y="240" text-anchor="middle" font-size="11.5">Data Centres · Buildings ·</text>
         <text class="fm-s" x="920" y="256" text-anchor="middle" font-size="11.5">Digital Infrastructure</text>
@@ -176,13 +184,13 @@
         <circle class="fm-pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#pw3"/></animateMotion></circle>
       </svg>
       <div class="fm-caption">
-        <span>← removal credits flow to patrons</span>
+        <span>← removal credits flow to customers</span>
         <span>funding flows to stewards →</span>
       </div>
     </div>
     <div class="cmm" data-stagger>
-      <div class="cmm-item"><span class="idx">i.</span><h3>Curated</h3><p>A high-fidelity portfolio of CDR-rated removal credits with biodiversity built in — quality screened so you don't have to.</p></div>
-      <div class="cmm-item"><span class="idx">ii.</span><h3>Managed</h3><p>End-to-end: we source, verify, retire and report quarterly in your name. No in-house climate team required.</p></div>
+      <div class="cmm-item"><span class="idx">i.</span><h3>Curated</h3><p>A high-fidelity portfolio of CDR-rated removal credits with biodiversity built in, quality screened so you don't have to.</p></div>
+      <div class="cmm-item"><span class="idx">ii.</span><h3>Managed</h3><p>End to end: we source, verify, retire and report quarterly in your name. No in-house climate team required.</p></div>
       <div class="cmm-item"><span class="idx">iii.</span><h3>Matched</h3><p>Sized to your Scope 1 &amp; 2 emissions and recalibrated month by month, so removal always tracks reality.</p></div>
     </div>
   </div>
@@ -193,7 +201,7 @@
   <div class="container">
     <div class="cta-band rv">
       <h2>See the console with <em>your numbers</em></h2>
-      <p>Your first footprint is calculated from bills you already have — no new systems, no audits to commission.</p>
+      <p>Your first footprint is calculated from bills you already have. No new systems, no audits to commission.</p>
       <a class="btn btn-primary" href="contact.html">Get Started <span class="arrow">→</span></a>
     </div>
   </div>

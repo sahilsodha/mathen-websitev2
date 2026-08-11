@@ -1,4 +1,10 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/how-it-works", "destination": "/platform", "permanent": true },
+    { "source": "/how-it-works.html", "destination": "/platform", "permanent": true },
+    { "source": "/technology", "destination": "/platform", "permanent": true },
+    { "source": "/technology.html", "destination": "/platform", "permanent": true }
+  ]
 }

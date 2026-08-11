@@ -17,11 +17,20 @@ No framework, no build step, no dependencies, no backend, no environment variabl
 | Path | What it is |
 |---|---|
 | `index.html` | Home |
-| `platform.html` `how-it-works.html` `carbon-removal.html` `biodiversity.html` `technology.html` `customers.html` `about.html` `resources.html` `contact.html` | The other 9 pages |
-| `assets/style.css` | The entire design system and all styling (~840 lines) |
-| `assets/app.js` | All animations, interactions, plus the nav and footer (~565 lines) |
+| `platform.html` `carbon-removal.html` `biodiversity.html` `customers.html` `about.html` `resources.html` `contact.html` | The other 7 pages |
+| `assets/style.css` | The entire design system and all styling |
+| `assets/app.js` | All animations, interactions, plus the nav and footer |
+
+`how-it-works.html` and `technology.html` were removed (team feedback, Aug 2026).
+Their content moved to `platform.html`; `vercel.json` holds 301 redirects for both.
 
 There are **no image files**. Every visual is CSS gradients, `<canvas>`, or hand-built inline SVG.
+The four Carbon Removal portfolio panels have a `data-photo` slot: set it to an
+approved image path and `app.js` swaps the drawn artwork for a photo. Only use
+Mathen-owned, customer-permitted or properly licensed imagery.
+
+Fonts are **Fraunces** (display) and **Manrope** (body/UI), loaded from Google Fonts
+in every page `<head>`. Add both to any new page.
 
 ## Before changing anything
 
