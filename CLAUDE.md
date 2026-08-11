@@ -1,0 +1,60 @@
+# How We Work — Mathen Website
+
+Permanent working instructions for Claude Code on this project.
+
+## The project
+
+The Mathen marketing site — **plain static HTML, CSS and JavaScript**.
+No framework, no build step, no dependencies, no backend, no environment variables.
+
+- **Live site:** https://mathen-websitev2.vercel.app
+- **Repo:** `sahilsodha/mathen-websitev2` · production branch `main`
+- **Hosting:** Vercel, auto-deploys on push to `main`
+- `vercel.json` sets `cleanUrls` — that's why `/platform` works instead of `platform.html`
+
+### Structure
+
+| Path | What it is |
+|---|---|
+| `index.html` | Home |
+| `platform.html` `how-it-works.html` `carbon-removal.html` `biodiversity.html` `technology.html` `customers.html` `about.html` `resources.html` `contact.html` | The other 9 pages |
+| `assets/style.css` | The entire design system and all styling (~840 lines) |
+| `assets/app.js` | All animations, interactions, plus the nav and footer (~565 lines) |
+
+There are **no image files**. Every visual is CSS gradients, `<canvas>`, or hand-built inline SVG.
+
+## Before changing anything
+
+1. **Inspect first.** Read how the thing is currently built before proposing a change. Never assume.
+2. **Explain before editing.** Say in plain English what will change and which files, then wait for approval.
+3. **Smallest possible edit.** Never rebuild a working section when a small change will do.
+
+## Protecting the design
+
+4. The `:root` block at the top of `assets/style.css` holds the **locked brand palette and fonts**. Do not change those values unless explicitly asked — one edit there changes all 10 pages at once.
+5. Use the existing CSS variables (`--primary`, `--primary-deep`, `--radius`, `--serif`, `--sans`) rather than hard-coded colours or new fonts.
+6. Edit the existing code-drawn artwork rather than replacing it with image files, unless asked.
+7. **Nav and footer live in `assets/app.js`** (`buildNav` / `buildFooter`), not in the HTML pages. Change them in one place.
+8. Adding a page means creating the `.html` file **and** adding it to `NAV_LINKS` in `assets/app.js`.
+9. Watch for descendant-selector overreach in CSS (e.g. `.stat span` also hitting a span nested inside a `<b>`). Prefer `>` when a rule should only apply to a direct child.
+
+## Care
+
+10. The site respects `prefers-reduced-motion`. Don't break that.
+11. Check **mobile (375px), tablet (768px) and desktop (1280px)** after any layout or type change. Breakpoints in use: `1020px`, `768px`, `560px`.
+12. Touch only what was asked. No unrelated tidying, reformatting or refactoring.
+13. Flag anything that could break existing functionality — before doing it.
+
+## Shipping
+
+14. **Never work directly on `main`.** Always a feature branch.
+15. Preview locally (`python3 -m http.server 8000`) and confirm before committing. There is no build command to run — the checks are: page loads, no console errors, layout correct at all three widths.
+16. **Never commit or push without Sahil's explicit approval.**
+17. Push the feature branch → Vercel builds a preview URL → Sahil reviews → only then merge to `main`.
+18. After every change, state exactly which files changed and what changed, in plain language.
+
+## Known issues (not yet fixed)
+
+- **The contact form does not send anything.** `handleSubmit` in `assets/app.js` fakes a success message. Enquiries are lost. Contact details to use when fixing: sahil.sodha@mathen.earth · +254 790 753177
+- No `robots.txt` or `sitemap.xml`.
+- The favicon is injected by JavaScript, so it may not appear in search results or link previews.
