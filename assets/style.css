@@ -256,7 +256,7 @@ h2 em,h1 em,.serif em{font-style:italic;color:hsl(var(--primary))}
 .stat{background:hsl(var(--white)/.85);padding:2rem 1.5rem;text-align:center;transition:background .3s}
 .stat:hover{background:hsl(var(--section-teal)/.6)}
 .stat b{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:hsl(var(--primary-deep));font-variant-numeric:tabular-nums}
-.stat span{display:block;font-size:.8rem;color:hsl(var(--muted-foreground));margin-top:.45rem}
+.stat>span{display:block;font-size:.8rem;color:hsl(var(--muted-foreground));margin-top:.45rem}
 
 /* ---------- interlude ---------- */
 .interlude{min-height:56vh;display:grid;place-items:center;text-align:center;padding-block:clamp(4rem,8vw,6rem);position:relative;overflow:clip}
