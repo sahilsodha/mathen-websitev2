@@ -29,8 +29,10 @@ The four Carbon Removal portfolio panels have a `data-photo` slot: set it to an
 approved image path and `app.js` swaps the drawn artwork for a photo. Only use
 Mathen-owned, customer-permitted or properly licensed imagery.
 
-Fonts are **Fraunces** (display) and **Manrope** (body/UI), loaded from Google Fonts
-in every page `<head>`. Add both to any new page.
+Fonts are **Playfair Display** (headings) and **Inter** (body/UI/data), matching the
+Mathen Platform. Following the Platform's Portfolio Management screens, serif is for
+headings and editorial numerals only; data readouts stay in Inter, tabular.
+Loaded from Google Fonts in every page `<head>`. Add both to any new page.
 
 ## Before changing anything
 
