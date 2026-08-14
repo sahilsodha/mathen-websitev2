@@ -29,10 +29,16 @@ The four Carbon Removal portfolio panels have a `data-photo` slot: set it to an
 approved image path and `app.js` swaps the drawn artwork for a photo. Only use
 Mathen-owned, customer-permitted or properly licensed imagery.
 
-Fonts are **Playfair Display** (headings) and **Inter** (body/UI/data), matching the
-Mathen Platform. Following the Platform's Portfolio Management screens, serif is for
-headings and editorial numerals only; data readouts stay in Inter, tabular.
-Loaded from Google Fonts in every page `<head>`. Add both to any new page.
+The site uses **one typeface: Geist** — headings, body, UI and numerals alike.
+There is no serif. Hierarchy comes from size, weight and tracking; don't reintroduce
+a display serif. `--serif` still exists in `:root` as the name of the display slot,
+but it resolves to `--sans`, so both point at Geist.
+Weight range is 100–900, and numerals are tabular wherever they're data.
+Tracking is deliberate: a `-.02em` base on `h1,h2,h3`, tightening to about `-.033em`
+on hero-scale type and `-.035em` on the giant numerals. Anything under ~1.8rem keeps
+the base and body text stays at 0 — so if you add a display-size heading, give it its
+own tighter `letter-spacing` rather than leaning on the base.
+Loaded from Google Fonts in every page `<head>`. Add it to any new page.
 
 ## Before changing anything
 

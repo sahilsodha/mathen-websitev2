@@ -385,7 +385,7 @@ const FLORA=`
 
   <g class="wordm">
     <text x="520" y="330" text-anchor="middle" textLength="900" lengthAdjust="spacingAndGlyphs"
-      font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="200" fill="#1F3444">MATHEN</text>
+      font-family="Geist,system-ui,sans-serif" font-weight="700" font-size="200" fill="#1F3444">MATHEN</text>
   </g>
 
   <!-- 01 - bird of paradise rising from the T -->
