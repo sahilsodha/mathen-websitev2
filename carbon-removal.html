@@ -191,66 +191,6 @@
   </div>
 </section>
 
-<!-- MODEL CHART -->
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="sect-head rv">
-      <span class="kicker"><span class="dot"></span>The Roadmap</span>
-      <h2>Net-Positive <em>Model</em></h2>
-      <p class="lede">The roadmap to net zero and beyond, combining emission reductions with active carbon removal. We work exclusively with carbon removal projects, because reversing climate damage requires active, durable removal of CO₂ from the atmosphere.</p>
-    </div>
-    <div class="chart-shell rv">
-      <div class="chart-frame" id="chartFrame">
-        <svg id="npChart" viewBox="0 0 900 430" role="img" aria-label="Chart showing global emissions pathways from 2010 to 2100: business as usual stays near 40 gigatonnes per year, while the net zero pathway declines to zero around 2050 and the Mathen aim continues into negative emissions through carbon removal.">
-          <!-- grid + axes -->
-          <g font-family="Geist,system-ui,sans-serif" font-size="12" fill="hsl(var(--muted-foreground))">
-            <g stroke="hsl(var(--tint-border))" stroke-width="1">
-              <line x1="70" y1="40" x2="880" y2="40"/><line x1="70" y1="100" x2="880" y2="100"/>
-              <line x1="70" y1="160" x2="880" y2="160"/>
-              <line x1="70" y1="280" x2="880" y2="280"/><line x1="70" y1="340" x2="880" y2="340"/>
-            </g>
-            <line x1="70" y1="220" x2="880" y2="220" stroke="hsl(var(--ink))" stroke-width="1.5"/>
-            <text x="58" y="44" text-anchor="end">40</text><text x="58" y="104" text-anchor="end">20</text>
-            <text x="58" y="164" text-anchor="end">10</text>
-            <text x="58" y="224" text-anchor="end" font-weight="700" fill="hsl(var(--ink))">0</text>
-            <text x="58" y="284" text-anchor="end">-10</text><text x="58" y="344" text-anchor="end">-20</text>
-            <text x="20" y="200" transform="rotate(-90 20 200)" text-anchor="middle" letter-spacing="1">Gt CO₂ / year</text>
-            <text x="100" y="385">2010</text><text x="270" y="385">2030</text><text x="440" y="385">2050</text><text x="610" y="385">2070</text><text x="780" y="385">2090</text>
-          </g>
-          <!-- areas, back to front -->
-          <g>
-            <path d="M70,55 L160,40 L250,60 C340,110 400,180 470,205 L880,218 L880,40 L70,40 Z" fill="hsl(var(--section-teal))"/>
-            <path d="M70,55 L160,40 L250,60 C340,110 400,180 470,205 L880,218 L880,220 L70,220 Z" fill="hsl(var(--accent)/.28)"/>
-            <path d="M300,220 C420,228 520,262 640,278 C740,290 820,294 880,296 L880,220 Z" fill="hsl(var(--primary)/.85)"/>
-            <path d="M470,220 C560,240 660,300 760,316 C810,323 850,326 880,328 L880,296 C820,294 740,290 640,278 C540,264 380,226 300,220 Z" fill="hsl(var(--primary-deep)/.55)"/>
-            <!-- business as usual: rises steadily if nothing changes -->
-            <path d="M70,55 C160,46 480,42 880,32" fill="none" stroke="hsl(var(--sun))" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>
-            <!-- net zero pathway -->
-            <path d="M70,55 L160,40 C260,66 340,160 440,218 C560,262 680,302 880,318" fill="none" stroke="hsl(var(--ink))" stroke-width="2.5" stroke-linecap="round"/>
-          </g>
-          <!-- labels -->
-          <g font-family="Geist,system-ui,sans-serif" font-size="12">
-            <rect x="596" y="14" rx="11" width="136" height="23" fill="hsl(var(--white))" stroke="hsl(var(--sun))"/>
-            <text x="664" y="30" text-anchor="middle" fill="hsl(var(--sun-deep))" font-weight="700">Business as Usual</text>
-            <rect x="392" y="186" rx="11" width="86" height="23" fill="hsl(var(--white))" stroke="hsl(var(--ink))"/>
-            <text x="435" y="202" text-anchor="middle" fill="hsl(var(--ink))" font-weight="700">Net Zero</text>
-            <line x1="435" y1="209" x2="437" y2="219" stroke="hsl(var(--ink))"/>
-            <text x="612" y="348" fill="hsl(var(--primary-deep))" font-weight="700" font-size="13">Mathen aim ↗</text>
-            <text x="870" y="120" text-anchor="end" fill="hsl(var(--muted-foreground))" font-weight="600">Avoided emissions</text>
-            <text x="870" y="212" text-anchor="end" fill="hsl(var(--muted-foreground))" font-weight="600">Remaining emissions</text>
-            <text x="870" y="262" text-anchor="end" fill="hsl(var(--white))" font-weight="700">Negative emissions</text>
-          </g>
-        </svg>
-      </div>
-      <div class="chart-legend">
-        <span><i style="background:hsl(var(--accent)/.28)"></i>Carbon emission reduction · Categories I, II &amp; III</span>
-        <span><i style="background:hsl(var(--primary)/.85)"></i>Carbon removal · Categories IV &amp; V</span>
-        <span><i style="background:hsl(var(--sun))"></i>Business as usual</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CTA -->
 <section class="section" style="padding-top:0">
   <div class="container">

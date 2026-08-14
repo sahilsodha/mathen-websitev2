@@ -181,26 +181,12 @@ h2 em,h1 em,.serif em{font-style:italic;color:hsl(var(--primary))}
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:1.5rem;
 }
 
-/* ---------- marquee ---------- */
-.marquee{
-  background:hsl(var(--primary-deep));color:hsl(var(--primary-foreground));
-  overflow:hidden;padding-block:.9rem;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-}
-.marquee-track{display:flex;gap:3.5rem;width:max-content;animation:marquee 32s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{display:inline-flex;align-items:center;gap:3.5rem;font-size:.76rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;opacity:.9}
-.marquee-track span::after{content:"✦";font-size:.6rem;opacity:.5}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
 /* ---------- home hero ---------- */
 /* no product mock in the hero: the type, the mark and the field carry it,
    so the column is centred rather than top-weighted */
 .home-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:clip}
 #field{position:absolute;inset:0;z-index:0}
 .home-hero .inner{position:relative;z-index:2;padding-top:9rem;padding-bottom:5rem;text-align:center;margin-block:auto}
-.home-hero .marquee{margin-top:auto}
 /* 18ch, not 20ch: the measure is set in ch, so it moves with the font — at 20ch
    Geist drops "Removal" onto a line of its own */
 .home-hero h1{font-size:clamp(2.4rem,5vw,4.6rem);font-weight:600;max-width:18ch;margin:1.6rem auto 0;letter-spacing:-.033em;line-height:1.08}
@@ -465,15 +451,6 @@ input[type=range].kwh::-moz-range-thumb{width:20px;height:20px;border-radius:50%
   background:hsl(var(--background)/.08);border:1px solid hsl(var(--background)/.18);border-radius:999px;
   padding:.65rem 1.3rem;font-size:.85rem;color:hsl(var(--mint));font-weight:500;
 }
-
-/* ---------- chart ---------- */
-.chart-shell{background:hsl(var(--white));border:1px solid hsl(var(--tint-border));border-radius:14px;padding:clamp(1.4rem,3vw,2.6rem);box-shadow:0 2px 16px hsl(var(--shadow-hue)/.08);position:relative;margin-top:3rem}
-.chart-frame{position:relative}
-.scanline{position:absolute;top:0;bottom:16%;width:1.5px;background:hsl(var(--primary));opacity:0;pointer-events:none;transition:opacity .25s}
-.scan-tip{position:absolute;top:-.4rem;transform:translate(-50%,-100%);white-space:nowrap;background:hsl(var(--primary-deep));color:hsl(var(--background));font-size:.72rem;font-weight:600;padding:.4rem .8rem;border-radius:.6rem;letter-spacing:.04em}
-.chart-legend{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center;margin-top:1.6rem;font-size:.82rem;color:hsl(var(--muted-foreground))}
-.chart-legend span{display:inline-flex;align-items:center;gap:.5rem}
-.chart-legend i{width:.85rem;height:.85rem;border-radius:.28rem}
 
 /* ---------- split compare ---------- */
 .split-frame{

@@ -65,7 +65,7 @@ function onScroll(){
     const prog=$('#progress'),nav=$('#nav');
     if(prog)prog.style.width=(max>0?y/max*100:0)+'%';
     if(nav)nav.classList.toggle('scrolled',y>10);
-    stageTilt(y);pinUpdate();chartScroll();visionReveal();threadUpdate();
+    stageTilt(y);pinUpdate();visionReveal();threadUpdate();
     ticking=false;
   });
 }
@@ -81,9 +81,6 @@ const io=new IntersectionObserver(es=>{
   });
 },{threshold:.16});
 $$('.rv,[data-stagger]').forEach(el=>io.observe(el));
-
-/* ---------- marquee ---------- */
-const mt=$('#marqueeTrack');if(mt)mt.innerHTML+=mt.innerHTML;
 
 /* ---------- home hero ---------- */
 const homeHero=$('.home-hero');
@@ -254,11 +251,6 @@ if(kwh){
    together with the How It Works page */
 function threadUpdate(){}
 
-/* ---------- chart ----------
-   Static by design. The roadmap is an explanatory visual, not an animation,
-   so there is no scroll-reveal and no moving scanline. */
-function chartScroll(){}
-
 /* ---------- portfolio photography ----------
    Panels ship with drawn artwork. Set data-photo on a .panel to an approved
    Mathen, customer or licensed image and it replaces the artwork. No third
@@ -384,12 +376,19 @@ const FLORA=`
   </defs>
 
   <g class="wordm">
-    <text x="520" y="330" text-anchor="middle" textLength="900" lengthAdjust="spacingAndGlyphs"
-      font-family="Geist,system-ui,sans-serif" font-weight="700" font-size="200" fill="#1F3444">MATHEN</text>
+    <!-- lengthAdjust="spacing", not "spacingAndGlyphs": textLength still locks the
+         wordmark to 900 units so the flowers stay registered to the letters, but the
+         slack is spread between the glyphs instead of stretching them. The size is
+         set under the lock so the letters sit apart, as they do in the logo artwork. -->
+    <text x="520" y="330" text-anchor="middle" textLength="900" lengthAdjust="spacing"
+      font-family="Geist,system-ui,sans-serif" font-weight="700" font-size="196" fill="#1F3444">MATHEN</text>
   </g>
 
-  <!-- 01 - bird of paradise rising from the T -->
+  <!-- 01 - bird of paradise rising between the A and the T.
+       The plain wrapper carries the position: .fl and .an-bop both take CSS
+       transforms (bloom and sway), so a transform attribute on either is overwritten. -->
   <g class="fl" style="transition-delay:.1s">
+   <g transform="translate(-80,0)">
     <g class="an-bop">
       <path d="M452,330 C446,262 450,196 458,132" fill="none" stroke="#5C8A3C" stroke-width="9" stroke-linecap="round"/>
       <path d="M455,330 C449,262 453,198 461,136" fill="none" stroke="#B23A2E" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
@@ -401,6 +400,7 @@ const FLORA=`
       <path d="M458,128 C472,119 502,116 524,127 C508,143 477,147 461,140 Z" fill="#3E6B3D"/>
       <path d="M459,128 C474,121 500,119 520,127" fill="none" stroke="#B23A2E" stroke-width="3" stroke-linecap="round"/>
     </g>
+   </g>
   </g>
 
   <!-- 02 - leaves threading the E -->
@@ -408,14 +408,14 @@ const FLORA=`
     <g transform="translate(664,206) rotate(-118) scale(.9)"><use href="#lf" class="an-leaf" fill="#6FA05C"/></g>
     <g transform="translate(668,318) rotate(148) scale(.85)"><use href="#lf" class="an-leaf2" fill="#4E7D46"/></g>
     <g transform="translate(792,182) rotate(-52) scale(.8)"><use href="#lf" class="an-leaf" fill="#87B36A"/></g>
-    <path d="M700,216 C708,244 712,272 706,300" fill="none" stroke="#5C8A3C" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M684,214 C692,242 696,270 690,298" fill="none" stroke="#5C8A3C" stroke-width="5" stroke-linecap="round" opacity=".85"/>
   </g>
 
-  <!-- 03 - blue blossoms on the E -->
+  <!-- 03 - blue blossoms on the E: held to its left edge so the three arms stay legible -->
   <g class="fl" style="transition-delay:.38s">
-    <g transform="translate(702,212) scale(1.05)"><use href="#bfl" class="an-blue"/></g>
-    <g transform="translate(744,270) scale(1.3)"><use href="#bfl" class="an-blue2"/></g>
-    <g transform="translate(700,308) scale(.9)"><use href="#bfl" class="an-blue"/></g>
+    <g transform="translate(686,208) scale(.9)"><use href="#bfl" class="an-blue"/></g>
+    <g transform="translate(702,282) scale(1.1)"><use href="#bfl" class="an-blue2"/></g>
+    <g transform="translate(680,326) scale(.75)"><use href="#bfl" class="an-blue"/></g>
   </g>
 
   <!-- 04 - hydrangea cluster on the N -->
