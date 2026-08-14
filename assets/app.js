@@ -353,94 +353,10 @@ onScroll();
 /* ============================================================
    FLORA: the living Mathen logo (hand-built vector artwork)
 ============================================================ */
-const FLORA=`
-<svg class="flora" viewBox="0 0 1040 420" role="img" aria-label="Mathen floral logo" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <g id="bfl">
-      <g fill="#5C86C5">
-        <ellipse cx="0" cy="-19" rx="11" ry="17"/>
-        <ellipse cx="0" cy="-19" rx="11" ry="17" transform="rotate(72)"/>
-        <ellipse cx="0" cy="-19" rx="11" ry="17" transform="rotate(144)"/>
-        <ellipse cx="0" cy="-19" rx="11" ry="17" transform="rotate(216)"/>
-        <ellipse cx="0" cy="-19" rx="11" ry="17" transform="rotate(288)"/>
-      </g>
-      <g fill="#7FA3D8" opacity=".55">
-        <ellipse cx="0" cy="-14" rx="6" ry="10"/>
-        <ellipse cx="0" cy="-14" rx="6" ry="10" transform="rotate(144)"/>
-        <ellipse cx="0" cy="-14" rx="6" ry="10" transform="rotate(288)"/>
-      </g>
-      <circle r="7.5" fill="#27436B"/>
-      <circle r="3" cy="-1" fill="#DCE7F6"/>
-    </g>
-    <path id="lf" d="M0,0 C14,-24 42,-28 56,-10 C42,8 14,11 0,0 Z"/>
-  </defs>
-
-  <g class="wordm">
-    <!-- lengthAdjust="spacing", not "spacingAndGlyphs": textLength still locks the
-         wordmark to 900 units so the flowers stay registered to the letters, but the
-         slack is spread between the glyphs instead of stretching them. The size is
-         set under the lock so the letters sit apart, as they do in the logo artwork. -->
-    <text x="520" y="330" text-anchor="middle" textLength="900" lengthAdjust="spacing"
-      font-family="Geist,system-ui,sans-serif" font-weight="700" font-size="196" fill="#1F3444">MATHEN</text>
-  </g>
-
-  <!-- 01 - bird of paradise rising between the A and the T.
-       The plain wrapper carries the position: .fl and .an-bop both take CSS
-       transforms (bloom and sway), so a transform attribute on either is overwritten. -->
-  <g class="fl" style="transition-delay:.1s">
-   <g transform="translate(-80,0)">
-    <g class="an-bop">
-      <path d="M452,330 C446,262 450,196 458,132" fill="none" stroke="#5C8A3C" stroke-width="9" stroke-linecap="round"/>
-      <path d="M455,330 C449,262 453,198 461,136" fill="none" stroke="#B23A2E" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
-      <path d="M462,128 C440,92 431,56 437,26 C453,52 463,88 469,124 Z" fill="#E97F0A"/>
-      <path d="M464,126 C459,80 469,42 487,16 C493,50 483,92 473,124 Z" fill="#F5940C"/>
-      <path d="M466,126 C481,84 503,52 532,36 C521,72 497,104 477,126 Z" fill="#E97F0A"/>
-      <path d="M468,128 C493,102 523,86 554,82 C536,110 503,127 481,133 Z" fill="#D96A08"/>
-      <path d="M459,127 C452,98 452,70 460,48 C468,74 468,102 466,126 Z" fill="#D96A08" opacity=".85"/>
-      <path d="M458,128 C472,119 502,116 524,127 C508,143 477,147 461,140 Z" fill="#3E6B3D"/>
-      <path d="M459,128 C474,121 500,119 520,127" fill="none" stroke="#B23A2E" stroke-width="3" stroke-linecap="round"/>
-    </g>
-   </g>
-  </g>
-
-  <!-- 02 - leaves threading the E -->
-  <g class="fl" style="transition-delay:.24s">
-    <g transform="translate(664,206) rotate(-118) scale(.9)"><use href="#lf" class="an-leaf" fill="#6FA05C"/></g>
-    <g transform="translate(668,318) rotate(148) scale(.85)"><use href="#lf" class="an-leaf2" fill="#4E7D46"/></g>
-    <g transform="translate(792,182) rotate(-52) scale(.8)"><use href="#lf" class="an-leaf" fill="#87B36A"/></g>
-    <path d="M684,214 C692,242 696,270 690,298" fill="none" stroke="#5C8A3C" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-  </g>
-
-  <!-- 03 - blue blossoms on the E: held to its left edge so the three arms stay legible -->
-  <g class="fl" style="transition-delay:.38s">
-    <g transform="translate(686,208) scale(.9)"><use href="#bfl" class="an-blue"/></g>
-    <g transform="translate(702,282) scale(1.1)"><use href="#bfl" class="an-blue2"/></g>
-    <g transform="translate(680,326) scale(.75)"><use href="#bfl" class="an-blue"/></g>
-  </g>
-
-  <!-- 04 - hydrangea cluster on the N -->
-  <g class="fl" style="transition-delay:.52s">
-    <g transform="translate(828,158) rotate(-135) scale(.75)"><use href="#lf" class="an-leaf2" fill="#6FA05C"/></g>
-    <g transform="translate(896,150) rotate(-30) scale(.7)"><use href="#lf" class="an-leaf" fill="#4E7D46"/></g>
-    <path d="M862,206 C858,240 856,274 860,306" fill="none" stroke="#5C8A3C" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-    <g transform="translate(854,186) scale(.75)"><use href="#bfl" class="an-blue2"/></g>
-    <g transform="translate(884,168) scale(.6)"><use href="#bfl" class="an-blue"/></g>
-    <g transform="translate(868,214) scale(.55)"><use href="#bfl" class="an-blue2"/></g>
-    <g transform="translate(846,160) scale(.5)"><use href="#bfl" class="an-blue"/></g>
-  </g>
-
-  <!-- 05 - small bird of paradise leaving the N -->
-  <g class="fl" style="transition-delay:.66s">
-    <g transform="translate(948,258) rotate(24) scale(.8)"><use href="#lf" class="an-leaf" fill="#87B36A"/></g>
-    <g transform="translate(986,286) rotate(64) scale(.72)"><use href="#lf" class="an-leaf2" fill="#4E7D46"/></g>
-    <g class="an-bop2">
-      <path d="M952,244 C962,232 972,222 984,214" fill="none" stroke="#5C8A3C" stroke-width="6" stroke-linecap="round"/>
-      <path d="M984,214 C996,196 1014,186 1032,184 C1022,202 1002,212 988,216 Z" fill="#F5940C"/>
-      <path d="M983,215 C990,198 1002,184 1018,176 C1014,196 998,210 987,216 Z" fill="#E97F0A"/>
-      <path d="M982,216 C994,214 1010,216 1020,224 C1008,232 990,230 982,224 Z" fill="#3E6B3D"/>
-    </g>
-  </g>
-</svg>`;
+/* The Mathen logo. This is the real brand artwork, exported from the supplied
+   file with its background keyed out; it is not drawn in code. Every mount
+   below reuses it, so there is one asset to change. */
+const FLORA=`<img class="flora" src="/assets/mathen-logo.webp" alt="" width="1400" height="403" decoding="async">`;
 
 const FAVICON="data:image/svg+xml,"+encodeURIComponent(`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M30,60 C27,44 28,30 32,16" fill="none" stroke="#5C8A3C" stroke-width="5" stroke-linecap="round"/><path d="M33,15 C22,7 14,4 6,5 C14,14 24,17 31,18 Z" fill="#E97F0A"/><path d="M34,14 C31,6 32,-1 37,-6 C40,3 38,10 36,15 Z" fill="#F5940C" transform="translate(0,8)"/><path d="M35,15 C42,6 50,2 60,2 C54,12 44,17 38,18 Z" fill="#E97F0A"/><path d="M32,16 C39,13 50,13 57,18 C50,25 38,25 33,21 Z" fill="#3E6B3D"/></svg>`);
 

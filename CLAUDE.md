@@ -24,7 +24,15 @@ No framework, no build step, no dependencies, no backend, no environment variabl
 `how-it-works.html` and `technology.html` were removed (team feedback, Aug 2026).
 Their content moved to `platform.html`; `vercel.json` holds 301 redirects for both.
 
-There are **no image files**. Every visual is CSS gradients, `<canvas>`, or hand-built inline SVG.
+There is **one image file**: `assets/mathen-logo.webp`, the real Mathen logo artwork
+(supplied by Sahil, background keyed out, 1400px wide, WebP q85, ~96KB). Every other
+visual is CSS gradients, `<canvas>`, or hand-built inline SVG.
+The logo is injected by `app.js` as the `FLORA` constant and mounted in five places —
+hero, page-open veil, About break, Contact watermark, footer watermark, mobile menu.
+Change the one constant and all of them follow. There is no vector fallback: the
+hand-drawn version it replaced is in git history at `4238073` if ever needed.
+The favicon stays hand-drawn SVG — the wordmark is illegible at 32px, so the tab icon
+is the bird-of-paradise alone.
 The four Carbon Removal portfolio panels have a `data-photo` slot: set it to an
 approved image path and `app.js` swaps the drawn artwork for a photo. Only use
 Mathen-owned, customer-permitted or properly licensed imagery.
@@ -50,7 +58,7 @@ Loaded from Google Fonts in every page `<head>`. Add it to any new page.
 
 4. The `:root` block at the top of `assets/style.css` holds the **locked brand palette and fonts**. Do not change those values unless explicitly asked — one edit there changes all 10 pages at once.
 5. Use the existing CSS variables (`--primary`, `--primary-deep`, `--radius`, `--serif`, `--sans`) rather than hard-coded colours or new fonts.
-6. Edit the existing code-drawn artwork rather than replacing it with image files, unless asked.
+6. Edit the existing code-drawn artwork rather than replacing it with image files, unless asked. The logo is the one exception — it is the real brand asset and must not be redrawn in code.
 7. **Nav and footer live in `assets/app.js`** (`buildNav` / `buildFooter`), not in the HTML pages. Change them in one place.
 8. Adding a page means creating the `.html` file **and** adding it to `NAV_LINKS` in `assets/app.js`.
 9. Watch for descendant-selector overreach in CSS (e.g. `.stat span` also hitting a span nested inside a `<b>`). Prefer `>` when a rule should only apply to a direct child.
