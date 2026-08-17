@@ -114,7 +114,25 @@ If you touch this handler: it must never report success it has not confirmed.
 The version before `602445d` printed "Message Sent ✓" and cleared the fields
 without sending anything, and every enquiry was lost.
 
+## Sharing, search and the site URL
+
+Every page carries a `<link rel="canonical">`, Open Graph and Twitter card tags,
+and static favicon links. `robots.txt` and `sitemap.xml` are at the repo root.
+The link-preview image is `assets/og-image.png` (1200×630, the logo on the site's
+own background gradient) — regenerate it if the logo changes.
+
+The favicon is **no longer injected by JavaScript**; it is `assets/favicon.svg`
+linked from every `<head>`, with `favicon.ico` and `assets/apple-touch-icon.png`
+alongside it. Runtime injection meant crawlers and link-preview bots never saw
+it. Do not move it back into `app.js`.
+
+⚠️ **The production URL is hard-coded in absolute form** in all 8 pages (canonical,
+`og:url`, `og:image`, `twitter:image`) plus `robots.txt` and `sitemap.xml`. It is
+currently `https://mathen-websitev2.vercel.app`. Open Graph requires absolute URLs,
+so this cannot be made relative. **If the site moves to a custom domain, every one
+of those has to change** — grep for `mathen-websitev2.vercel.app`.
+
 ## Known issues (not yet fixed)
 
-- No `robots.txt` or `sitemap.xml`.
-- The favicon is injected by JavaScript, so it may not appear in search results or link previews.
+- `contact.html` overflows horizontally — 37px at 375, 77px at 768, 128px at 1280 —
+  from the decorative `.atmo` / `.flora-wm` artwork. Long-standing, not yet briefed.
