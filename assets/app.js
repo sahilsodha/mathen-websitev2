@@ -387,13 +387,11 @@ onScroll();
    below reuses it, so there is one asset to change. */
 const FLORA=`<img class="flora" src="/assets/mathen-logo.webp" alt="" width="1400" height="403" decoding="async">`;
 
-const FAVICON="data:image/svg+xml,"+encodeURIComponent(`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M30,60 C27,44 28,30 32,16" fill="none" stroke="#5C8A3C" stroke-width="5" stroke-linecap="round"/><path d="M33,15 C22,7 14,4 6,5 C14,14 24,17 31,18 Z" fill="#E97F0A"/><path d="M34,14 C31,6 32,-1 37,-6 C40,3 38,10 36,15 Z" fill="#F5940C" transform="translate(0,8)"/><path d="M35,15 C42,6 50,2 60,2 C54,12 44,17 38,18 Z" fill="#E97F0A"/><path d="M32,16 C39,13 50,13 57,18 C50,25 38,25 33,21 Z" fill="#3E6B3D"/></svg>`);
+/* The favicon used to be built here and injected at runtime, which meant
+   crawlers and link-preview bots never saw it. It now lives at
+   assets/favicon.svg and is linked statically from every page <head>. */
 
 (function florify(){
-  /* favicon everywhere */
-  const l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href=FAVICON;
-  document.head.appendChild(l);
-
   /* generic mounts */
   $$('[data-flora]').forEach(el=>{
     el.innerHTML=FLORA;
