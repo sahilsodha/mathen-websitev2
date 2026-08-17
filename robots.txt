@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mathen-websitev2.vercel.app/sitemap.xml
+Sitemap: https://mathen-earth.vercel.app/sitemap.xml
