@@ -344,7 +344,7 @@ $$('.faq-q').forEach(btn=>{
    FORM_KEY is the access key Web3Forms emails you when you register the
    destination address. Until it is filled in the form reports an honest
    failure — it must never claim a message was sent when it was not. */
-const FORM_KEY='';
+const FORM_KEY='0c46f4c5-9152-4bea-93fb-ab36dcd90da3';
 window.handleSubmit=async function(e){
   e.preventDefault();
   const form=e.target,btn=form.querySelector('button[type=submit]');

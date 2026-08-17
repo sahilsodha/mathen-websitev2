@@ -78,8 +78,26 @@ Loaded from Google Fonts in every page `<head>`. Add it to any new page.
 17. Push the feature branch → Vercel builds a preview URL → Sahil reviews → only then merge to `main`.
 18. After every change, state exactly which files changed and what changed, in plain language.
 
+## The contact form
+
+Enquiries are relayed by **Web3Forms** — the site is static, so there is no
+backend here to send mail from. `handleSubmit` in `assets/app.js` POSTs to
+their API; `FORM_KEY` at the top of that block is the public access key, which
+is meant to sit in client-side code.
+
+The **destination address lives in the Web3Forms account, not in this repo**,
+so it never appears in the page source and cannot be scraped. It currently
+goes to sahil.sodha@mathen.earth; switching it to info@mathen.earth once that
+mailbox is live is a change on the Web3Forms side, not a code change.
+
+Do not put a personal email or phone number anywhere in the markup — that was
+a deliberate decision (Aug 2026), not an oversight.
+
+If you touch this handler: it must never report success it has not confirmed.
+The version before `602445d` printed "Message Sent ✓" and cleared the fields
+without sending anything, and every enquiry was lost.
+
 ## Known issues (not yet fixed)
 
-- **The contact form does not send anything.** `handleSubmit` in `assets/app.js` fakes a success message. Enquiries are lost. Contact details to use when fixing: sahil.sodha@mathen.earth · +254 790 753177
 - No `robots.txt` or `sitemap.xml`.
 - The favicon is injected by JavaScript, so it may not appear in search results or link previews.
