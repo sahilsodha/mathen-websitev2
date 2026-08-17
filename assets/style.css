@@ -814,6 +814,11 @@ footer::before{
   .tstep:nth-child(even) .tart{justify-self:start}
   .deck-card{grid-template-columns:1fr;position:relative;top:0!important;min-height:0}
   .panel{grid-template-columns:1fr;min-height:26rem}
+  /* the scrim turns vertical here. At this width the copy fills the whole
+     panel rather than a dark left column, and the photographs are brighter
+     and busier than the drawn artwork they replaced, so a near-horizontal
+     gradient leaves the body text sitting on open water and lit foliage. */
+  .panel::after{background:linear-gradient(0deg,hsl(168 30% 8%/.9) 15%,hsl(168 30% 8%/.72) 55%,hsl(168 30% 8%/.18) 88%,transparent)}
   .cmm{grid-template-columns:1fr}
   .cmm-item{border-left:none;padding-left:0;padding-top:1.6rem;border-top:1px solid hsl(var(--tint-border))}
   .cmm-item:first-child{border-top:none}
