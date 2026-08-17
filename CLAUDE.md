@@ -7,7 +7,7 @@ Permanent working instructions for Claude Code on this project.
 The Mathen marketing site — **plain static HTML, CSS and JavaScript**.
 No framework, no build step, no dependencies, no backend, no environment variables.
 
-- **Live site:** https://mathen-websitev2.vercel.app
+- **Live site:** https://mathen.earth
 - **Repo:** `sahilsodha/mathen-websitev2` · production branch `main`
 - **Hosting:** Vercel, auto-deploys on push to `main`
 - `vercel.json` sets `cleanUrls` — that's why `/platform` works instead of `platform.html`
@@ -126,11 +126,21 @@ linked from every `<head>`, with `favicon.ico` and `assets/apple-touch-icon.png`
 alongside it. Runtime injection meant crawlers and link-preview bots never saw
 it. Do not move it back into `app.js`.
 
-⚠️ **The production URL is hard-coded in absolute form** in all 8 pages (canonical,
-`og:url`, `og:image`, `twitter:image`) plus `robots.txt` and `sitemap.xml`. It is
-currently `https://mathen-websitev2.vercel.app`. Open Graph requires absolute URLs,
-so this cannot be made relative. **If the site moves to a custom domain, every one
-of those has to change** — grep for `mathen-websitev2.vercel.app`.
+⚠️ **The production URL is hard-coded in absolute form**, 44 times: all 8 pages
+(canonical, `og:url`, `og:image`, `twitter:image`) plus `robots.txt` and
+`sitemap.xml`. Open Graph requires absolute URLs, so it cannot be made relative.
+**If the site ever moves again, every one of those has to change** — grep for
+`mathen.earth` and swap the host.
+
+Order matters when changing it: **point DNS first, deploy the new URLs second.**
+Deploying URLs for a host that does not yet resolve makes `og:image` unfetchable,
+and WhatsApp, LinkedIn and Slack cache preview failures — the broken card outlives
+the fix.
+
+DNS for mathen.earth is at **GoDaddy** (`pdns05/06.domaincontrol.com`), and the
+domain runs **Google Workspace email** (`aspmx.l.google.com` MX records). Point it
+at Vercel with A/CNAME records only. **Never hand the nameservers to Vercel** — the
+MX records would not follow and mail would stop, contact-form enquiries included.
 
 ## Known issues (not yet fixed)
 
