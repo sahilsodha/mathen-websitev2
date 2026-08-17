@@ -134,5 +134,9 @@ of those has to change** — grep for `mathen-websitev2.vercel.app`.
 
 ## Known issues (not yet fixed)
 
-- `contact.html` overflows horizontally — 37px at 375, 77px at 768, 128px at 1280 —
-  from the decorative `.atmo` / `.flora-wm` artwork. Long-standing, not yet briefed.
+None outstanding.
+
+Watch for this one recurring: `.page-hero` sets `overflow:clip` to contain the
+`.atmo` blobs and the flora watermark, which are deliberately positioned outside
+the box. Overriding that to `overflow:visible` widens the document and gives the
+page a horizontal scrollbar — it did exactly that on `contact.html` for months.
