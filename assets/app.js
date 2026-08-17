@@ -335,16 +335,45 @@ $$('.faq-q').forEach(btn=>{
   });
 });
 
-/* ---------- form ---------- */
-window.handleSubmit=function(e){
+/* ---------- form ----------
+   The site is static, so there is nowhere here to send mail from. Enquiries
+   are relayed by Web3Forms: the form POSTs to their API and they email it on.
+   The destination address is held in the Web3Forms account, not in this file,
+   so it never appears in the page source and cannot be scraped.
+
+   FORM_KEY is the access key Web3Forms emails you when you register the
+   destination address. Until it is filled in the form reports an honest
+   failure — it must never claim a message was sent when it was not. */
+const FORM_KEY='';
+window.handleSubmit=async function(e){
   e.preventDefault();
-  const btn=e.target.querySelector('button[type=submit]');
-  btn.innerHTML='Message Sent ✓';btn.style.background='hsl(var(--accent))';
-  e.target.querySelectorAll('input,textarea').forEach(f=>f.value='');
-  setTimeout(()=>{
-    btn.innerHTML='Send Message <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
-    btn.style.background='';
-  },3200);
+  const form=e.target,btn=form.querySelector('button[type=submit]');
+  const idle=btn.innerHTML;
+  const say=(html,bg)=>{btn.innerHTML=html;btn.style.background=bg||''};
+  const restore=()=>setTimeout(()=>{say(idle);btn.disabled=false},4200);
+  if(!FORM_KEY){
+    say('Could not send — please try again',
+        'hsl(var(--destructive))');
+    restore();return false;
+  }
+  btn.disabled=true;say('Sending…');
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({
+        access_key:FORM_KEY,
+        subject:'New enquiry from mathen.earth',
+        ...Object.fromEntries(new FormData(form))
+      })
+    });
+    if(!r.ok)throw new Error(r.status);
+    say('Message sent ✓','hsl(var(--accent))');
+    form.querySelectorAll('input,textarea').forEach(f=>f.value='');
+  }catch(err){
+    say('Could not send — please try again','hsl(var(--destructive))');
+  }
+  restore();
   return false;
 };
 
