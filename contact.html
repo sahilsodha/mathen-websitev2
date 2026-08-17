@@ -31,7 +31,11 @@
 </head>
 <body>
 
-<section class="page-hero centered" style="overflow:visible">
+<!-- no overflow:visible here. It let the .atmo blob and the flora watermark
+     escape the hero and widen the document by 37-128px depending on viewport,
+     giving the page a horizontal scrollbar. Every other page-hero clips; the
+     watermark sits inside the hero vertically, so clipping costs nothing. -->
+<section class="page-hero centered">
   <div class="atmo atmo-a" aria-hidden="true"></div>
   <div class="atmo atmo-b" aria-hidden="true"></div>
   <div class="flora-wm" data-flora aria-hidden="true"></div>
