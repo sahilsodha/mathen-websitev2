@@ -7,7 +7,7 @@ Permanent working instructions for Claude Code on this project.
 The Mathen marketing site — **plain static HTML, CSS and JavaScript**.
 No framework, no build step, no dependencies, no backend, no environment variables.
 
-- **Live site:** https://mathen-websitev2.vercel.app
+- **Live site:** https://mathen-earth.vercel.app
 - **Repo:** `sahilsodha/mathen-websitev2` · production branch `main`
 - **Hosting:** Vercel, auto-deploys on push to `main`
 - `vercel.json` sets `cleanUrls` — that's why `/platform` works instead of `platform.html`
@@ -128,9 +128,9 @@ it. Do not move it back into `app.js`.
 
 ⚠️ **The production URL is hard-coded in absolute form** in all 8 pages (canonical,
 `og:url`, `og:image`, `twitter:image`) plus `robots.txt` and `sitemap.xml`. It is
-currently `https://mathen-websitev2.vercel.app`. Open Graph requires absolute URLs,
+currently `https://mathen-earth.vercel.app`. Open Graph requires absolute URLs,
 so this cannot be made relative. **If the site moves to a custom domain, every one
-of those has to change** — grep for `mathen-websitev2.vercel.app`.
+of those has to change** — grep for `mathen-earth.vercel.app`.
 
 ## Known issues (not yet fixed)
 
